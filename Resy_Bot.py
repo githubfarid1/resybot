@@ -9,7 +9,7 @@ import time
 from playwright_stealth import stealth_sync
 import logging
 import re
-breakpoint()
+# breakpoint()
 headers = {
     'accept': 'application/json, text/plain, */*',
     'accept-language': 'en-US,en;q=0.9,id;q=0.8',
@@ -36,8 +36,8 @@ load_dotenv('settings.env')
 email = os.getenv('RESY_EMAIL')
 password = os.getenv('RESY_PASSWORD')
 # PW_TEST_SCREENSHOT_NO_FONTS_READY = 1
-# headless = False
-headless = True
+headless = False
+# headless = True
 # made the file mode to overwrite the log file
 logging.basicConfig(filename='bot.log', filemode='w', level=logging.INFO,  format='%(asctime)s - %(levelname)s - %(filename)s - %(lineno)d - %(message)s')
 
@@ -77,8 +77,8 @@ def login_to_resy(page, email, password):
     page.evaluate("() => document.fonts.ready")
     # breakpoint()
     
-    page.screenshot(path='debugging_photos/screenshot2.png')
-    logging.info("Logged in and screenshot taken.")
+    # page.screenshot(path='debugging_photos/screenshot2.png')
+    # logging.info("Logged in and screenshot taken.")
 
 
 def reserve_restaurant(page, selected_reservation):
@@ -88,7 +88,7 @@ def reserve_restaurant(page, selected_reservation):
         frame_element = page.wait_for_selector('iframe[title="Resy - Book Now"]', timeout=10000)
         frame = frame_element.content_frame()
         frame.wait_for_selector('[data-test-id="order_summary_page-button-book"]', timeout=10000).click()
-        breakpoint()
+        # breakpoint()
         confirmation_message = frame.query_selector('.ConfirmationPage__header').inner_text()
         logging.info(f"Reservation confirmation message: {confirmation_message}")
         logging.info("Reservation confirmed.")
@@ -144,7 +144,7 @@ def main(restaurant_link, date_wanted, seats, time_wanted, period_wanted, reserv
                 #'server': proxy_server
             #}
             )
-            breakpoint()
+            # breakpoint()
             page = context.new_page()
             stealth_sync(page)
                         
@@ -188,9 +188,11 @@ def main(restaurant_link, date_wanted, seats, time_wanted, period_wanted, reserv
 
 
 if __name__ == '__main__':
-    restaurant_link = "https://resy.com/cities/london-england/venues/granger-and-co-chelsea?date=2024-05-15&seats=2"
+    # restaurant_link = "https://resy.com/cities/london-england/venues/granger-and-co-chelsea?date=2024-05-15&seats=2"
     # restaurant_link = "https://resy.com/cities/new-york-ny/venues/don-angie?seats=2&date=2024-05-15"
-    date_wanted = "2024-06-1"
+    restaurant_link = "https://resy.com/cities/london-england/venues/granger-and-co-chelsea?date=2024-06-30&seats=2"
+
+    date_wanted = "2024-06-30"
     seats = 2
     time_wanted = "10:00 PM"
     period_wanted = "Dinner"
